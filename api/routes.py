@@ -67,9 +67,8 @@ async def chat_text(text: str = Form(...), session_id: str = Form(None), use_rag
     cuurent_seession_id = session_id or str(uuid.uuid4())
     # 获取或创建会话
     chat_history = get_or_create_session(cuurent_seession_id)
-    # 如果启用rag
-    if use_rag:
-        rag_context = rag.retrieve(text)
+    # 如果启用rag则检索参考资料，否则使用空上下文
+    rag_context = rag.retrieve(text) if use_rag else ""
     # 生成回复
     response = generate_response_with_rag(text, chat_history=chat_history, extra_context=rag_context)
     # 保存对话记录
