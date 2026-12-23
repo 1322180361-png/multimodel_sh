@@ -2,7 +2,7 @@ import sqlite3
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
-from config import SQLITE_DB
+from app_config import SQLITE_DB
 
 def init_db():
     """ 初始化连接 与 建表 """
